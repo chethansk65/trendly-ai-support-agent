@@ -2,69 +2,80 @@
 
 ## Overview
 
-Trendly AI Customer Support Agent is an AI-powered support assistant developed as part of the Yellow.ai Forward Deployed Engineer (Intern) screening assignment.
+Trendly AI Customer Support Agent is an AI-powered customer support application developed as part of the **Yellow.ai Forward Deployed Engineer (Intern) Screening Assignment**.
 
 The assistant helps customers by answering order-related questions, checking return eligibility, explaining Trendly policies, handling delayed orders, and escalating complex cases to a human support agent.
 
-The application consists of a FastAPI backend and a React frontend powered by the Groq Llama 3.1 language model.
+The application consists of a **React frontend**, a **FastAPI backend**, and **Groq Llama 3.1** for AI-powered responses.
 
 ---
 
-# Features
+## Features
 
 - Order lookup using Order ID
-- Shipping status explanation
+- Shipping status tracking
 - Return eligibility checking
-- Exchange eligibility support
+- Exchange policy support
 - Policy-based question answering
 - Delayed order handling
 - Human escalation summary
 - Multi-turn conversation memory
 - Router-based request orchestration
-- REST API with FastAPI
-- React Chat Interface
+- REST API built with FastAPI
+- Responsive React chat interface
 
 ---
 
-# Technology Stack
+## Technology Stack
 
-## Backend
-
+### Backend
 - Python
 - FastAPI
 - Groq API
 - Llama 3.1 8B Instant
 
-## Frontend
-
+### Frontend
 - React
 - Vite
 - Axios
 
 ---
 
-# Project Structure
+## Project Structure
 
-```
-backend/
-    app/
-        agent/
-        services/
-        memory/
-        data/
-        main.py
-
-frontend/
-    src/
-        components/
-        services/
+```text
+trendly-agent/
+│
+├── backend/
+│   ├── app/
+│   │   ├── agent/
+│   │   ├── data/
+│   │   ├── memory/
+│   │   ├── services/
+│   │   ├── config.py
+│   │   └── main.py
+│   ├── requirements.txt
+│   └── test_*.py
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+│
+├── README.md
+├── PROMPTS.md
+└── SOLUTION.md
 ```
 
 ---
 
-# Installation
+## Installation
 
-## Backend
+### Backend
 
 ```bash
 cd backend
@@ -74,17 +85,27 @@ python -m venv venv
 venv\Scripts\activate
 
 pip install -r requirements.txt
+```
 
+Create a `.env` file inside the `backend` folder:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+Start the backend:
+
+```bash
 uvicorn app.main:app --reload
 ```
 
-Backend URL
+Backend URL:
 
 ```
 http://127.0.0.1:8000
 ```
 
-Swagger UI
+Swagger API:
 
 ```
 http://127.0.0.1:8000/docs
@@ -92,7 +113,7 @@ http://127.0.0.1:8000/docs
 
 ---
 
-## Frontend
+### Frontend
 
 ```bash
 cd frontend
@@ -102,7 +123,7 @@ npm install
 npm run dev
 ```
 
-Frontend URL
+Frontend URL:
 
 ```
 http://localhost:5173
@@ -110,15 +131,11 @@ http://localhost:5173
 
 ---
 
-# API Endpoint
+## API Endpoint
 
-POST
+### POST `/chat`
 
-```
-/chat
-```
-
-Example Request
+### Example Request
 
 ```json
 {
@@ -126,7 +143,7 @@ Example Request
 }
 ```
 
-Example Response
+### Example Response
 
 ```json
 {
@@ -136,7 +153,7 @@ Example Response
 
 ---
 
-# Sample Questions
+## Sample Questions
 
 - Where is my order TR-4525?
 - Can I return TR-4530?
@@ -144,15 +161,35 @@ Example Response
 - Can I exchange my shoes?
 - My order is delayed.
 - Where is my refund?
+- I want to speak to a human agent.
 
 ---
 
-# AI Usage
+## AI Usage
 
-The project was developed using AI-assisted tools including ChatGPT for brainstorming, debugging assistance, documentation drafting, and implementation guidance. All generated code was reviewed, integrated, modified, and tested before submission.
+This project was developed using AI-assisted tools, including ChatGPT, for brainstorming, debugging assistance, documentation drafting, and implementation guidance. All generated code was reviewed, modified, integrated, and tested before submission.
 
 ---
 
-# Author
+## Future Improvements
 
-Chethan S K
+- Persistent conversation memory
+- Database integration
+- User authentication
+- CRM integration
+- Cloud deployment
+- Real-time order APIs
+
+---
+
+## Author
+
+**Chethan S K**
+
+GitHub: https://github.com/chethansk65
+
+---
+
+## License
+
+This project was developed solely for the **Yellow.ai Forward Deployed Engineer (Intern) Screening Assignment**.
